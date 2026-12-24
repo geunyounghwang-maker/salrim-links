@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D3D31">
+<title>살림 · 경제독립 (@salrim.abi) | 프로필 링크</title>
+<meta name="description" content="50대 은퇴·절세 노트와 하루의 끝 클래식 피아노. 블로그 최신 글, 채널, 자주 찾는 살림·생활 추천 상품을 한 곳에 모았습니다.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="살림 · 경제독립 (@salrim.abi)">
+<meta property="og:description" content="50대 은퇴·절세 노트 · 하루의 끝 클래식 피아노 — 최신 글과 추천 상품 모음">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D3D31'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='%23F6F3EC' font-family='sans-serif'%3E%EC%82%B4%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#F6F3EC;
+    --cream-deep:#E9E4D7;
+    --card:#FFFFFF;
+    --green:#1D3D31;
+    --green-soft:#2C5A49;
+    --mint:#E6F0E7;
+    --mint-line:#CBDCCC;
+    --gold:#C9A227;
+    --gold-soft:#FBF3D9;
+    --gold-line:#EAD796;
+    --gold-ink:#7A5A0E;
+    --line:#E5DFD0;
+    --ink:#1F2A24;
+    --muted:#6E766F;
+    --faint:#98988D;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream-deep);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    line-height:1.5;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{-webkit-tap-highlight-color:rgba(29,61,49,.12)}
+  .page{
+    max-width:440px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--cream);
+    box-shadow:0 0 44px rgba(29,61,49,.08);
+    padding-bottom:26px;
+  }
+
+  /* ── 1. 프로필 헤더 ── */
+  .hero{
+    position:relative;
+    background:var(--green);
+    color:var(--cream);
+    padding:28px 20px 22px;
+    border-radius:0 0 26px 26px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    width:220px;height:220px;
+    right:-90px;top:-110px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:4px;
+    background:linear-gradient(90deg,var(--gold),#E7C766 50%,var(--gold));
+  }
+  .avatar{
+    width:78px;height:78px;margin:0 auto 12px;
+    border-radius:50%;
+    background:var(--cream);
+    color:var(--green);
+    border:3px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 6px 18px rgba(0,0,0,.22);
+  }
+  .name{
+    margin:0;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    line-height:1.3;
+  }
+  .handle{
+    margin:2px 0 0;
+    font-size:13.5px;
+    font-weight:600;
+    color:#C9DCCD;
+    letter-spacing:.01em;
+  }
+  .tagline{
+    margin:10px auto 0;
+    max-width:300px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:#DCE8DE;
+  }
+  .channels{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-top:18px;
+  }
+  .ch{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    width:62px;
+    color:#EDF3EE;
+    font-size:12px;font-weight:600;
+    text-decoration:none;
+  }
+  .ch-ico{
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(255,255,255,.11);
+    border:1px solid rgba(255,255,255,.24);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .ch-ico svg{width:20px;height:20px;fill:var(--cream);display:block}
+  .ch:active .ch-ico{background:rgba(255,255,255,.22);transform:scale(.95)}
+
+  /* ── 2. 추천 CTA ── */
+  .quick{
+    padding:18px 16px 0;
+    display:grid;
+    gap:10px;
+  }
+  .btn{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 15px;
+    border-radius:16px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:var(--green);
+    color:#FFFFFF;
+    box-shadow:0 8px 20px rgba(29,61,49,.22);
+  }
+  .btn-secondary{
+    background:var(--card);
+    color:var(--green);
+    border:1.5px solid var(--green);
+  }
+  .btn-ico{
+    width:40px;height:40px;flex:0 0 40px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .btn-primary .btn-ico{background:rgba(255,255,255,.13)}
+  .btn-secondary .btn-ico{background:var(--mint)}
+  .btn-ico svg{width:20px;height:20px;display:block}
+  .btn-primary .btn-ico svg{fill:#F1D58A}
+  .btn-secondary .btn-ico svg{fill:var(--green)}
+  .btn-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+  .btn-txt small{font-size:11.5px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+  .btn-primary .btn-txt small{color:#BFD3C4}
+  .btn-secondary .btn-txt small{color:#5B7A6C}
+  .btn-txt strong{font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .btn-arrow{font-size:18px;font-weight:700;line-height:1;opacity:.9}
+
+  /* ── 3. 대가성 고지 ── */
+  .disclosure{
+    margin:20px 16px 0;
+    padding:11px 14px;
+    background:#eff6ff;
+    border-left:4px solid #2563eb;
+    border-radius:8px;
+    font-size:14px;
+    line-height:1.55;
+    color:#1e293b;
+  }
+
+  /* ── 섹션 공통 ── */
+  .section{padding:20px 16px 0}
+  .sec-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:0 0 4px;
+  }
+  .sec-title{
+    display:flex;align-items:center;gap:8px;
+    margin:0;
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+    color:var(--green);
+  }
+  .sec-title::before{
+    content:"";
+    width:5px;height:18px;border-radius:3px;background:var(--gold);
+    flex:0 0 5px;
+  }
+  .sec-count{
+    font-size:11px;font-weight:700;
+    color:var(--green);
+    background:var(--mint);
+    border:1px solid var(--mint-line);
+    padding:3px 9px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .sec-sub{
+    margin:6px 0 12px;
+    font-size:12.5px;line-height:1.55;
+    color:var(--muted);
+  }
+
+  /* ── 4. 상품 목록 ── */
+  .product-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .product{
+    display:flex;align-items:center;gap:12px;
+    padding:11px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    color:inherit;text-decoration:none;
+    box-shadow:0 2px 8px rgba(29,61,49,.04);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .product:active{background:#FBF9F4;transform:scale(.99)}
+  .thumb{
+    width:86px;height:86px;flex:0 0 86px;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--cream-deep);
+    border:1px solid #EDE7D8;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+  .ptop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{
+    font-size:11px;font-weight:700;line-height:1.4;
+    color:var(--green);
+    background:var(--mint);
+    padding:2px 7px;border-radius:6px;
+    white-space:nowrap;
+  }
+  .rank{font-size:11px;color:#8A8577;white-space:nowrap}
+  .rank .star{color:var(--gold);font-weight:700}
+  .pname{
+    margin:0;
+    font-size:14.5px;font-weight:700;line-height:1.4;
+    letter-spacing:-.005em;
+    color:var(--ink);
+  }
+  .pcta{
+    margin-top:1px;
+    font-size:12.5px;font-weight:700;
+    color:var(--green);
+    display:inline-flex;align-items:center;gap:3px;
+  }
+  .pcta .arrow{color:var(--gold)}
+  .note{
+    margin:10px 2px 0;
+    font-size:11.5px;line-height:1.55;color:var(--faint);
+  }
+
+  /* ── 5. 블로그 글 ── */
+  .posts{display:grid;gap:10px}
+  .post{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:13px 14px 12px;
+    box-shadow:0 2px 8px rgba(29,61,49,.04);
+  }
+  .post-meta{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .pill-date{
+    font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:var(--gold-ink);background:var(--gold-soft);border:1px solid var(--gold-line);
+    padding:2px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .pill-cat{
+    font-size:11px;font-weight:700;
+    color:var(--green-soft);background:#F1F5F1;border:1px solid var(--line);
+    padding:2px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .post-link{display:block;text-decoration:none;color:inherit}
+  .post-link + .post-link{
+    margin-top:10px;padding-top:10px;
+    border-top:1px dashed #DED7C6;
+  }
+  .blog-tag{
+    display:inline-block;
+    font-size:11px;font-weight:700;line-height:1.5;
+    padding:1px 7px;border-radius:6px;
+    white-space:nowrap;
+  }
+  .blog-tag.bp{color:var(--green);background:var(--mint);border:1px solid var(--mint-line)}
+  .blog-tag.ts{color:#B33F16;background:#FDECE5;border:1px solid #F4CFC0}
+  .post-title{
+    display:block;
+    margin-top:6px;
+    font-size:15px;font-weight:700;line-height:1.45;
+    letter-spacing:-.005em;
+    color:var(--ink);
+  }
+  .post-link.alt .post-title{font-size:13.5px;color:#4C5A52;font-weight:600}
+  .post-go{
+    display:inline-flex;align-items:center;gap:3px;
+    margin-top:6px;
+    font-size:12px;font-weight:700;color:var(--green);
+  }
+  .post-go .arrow{color:var(--gold)}
+
+  /* ── 6. 푸터 ── */
+  .footer{
+    margin:26px 16px 0;
+    padding:18px 4px 8px;
+    border-top:1px dashed #D8D1BF;
+    text-align:center;
+    font-size:12px;line-height:1.7;color:#7A8079;
+  }
+  .foot-brand{
+    font-size:14px;font-weight:800;letter-spacing:.02em;
+    color:var(--green);
+    margin-bottom:6px;
+  }
+  .footer p{margin:0 0 4px}
+  .foot-date{margin-top:8px !important;font-size:11.5px;color:var(--faint);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. 프로필 헤더 -->
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">살</div>
+    <h1 class="name">살림 · 경제독립</h1>
+    <p class="handle">@salrim.abi</p>
+    <p class="tagline">50대 은퇴·절세 노트 · 하루의 끝 클래식 피아노</p>
+    <nav class="channels" aria-label="채널 바로가기">
+      <a class="ch" href="https://www.threads.com/@salrim.abi" target="_blank" rel="noopener" aria-label="스레드 @salrim.abi">
+        <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></span>
+        <span>스레드</span>
+      </a>
+      <a class="ch" href="https://www.instagram.com/salrim.abi/" target="_blank" rel="noopener" aria-label="인스타그램 @salrim.abi">
+        <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+        <span>인스타</span>
+      </a>
+      <a class="ch" href="https://www.tiktok.com/@hwanggeunyoung" target="_blank" rel="noopener" aria-label="틱톡 @hwanggeunyoung">
+        <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+        <span>틱톡</span>
+      </a>
+      <a class="ch" href="https://www.youtube.com/@geunyounghwang" target="_blank" rel="noopener" aria-label="유튜브 @geunyounghwang">
+        <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+        <span>유튜브</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- 2. 추천 CTA (최상단 강조) -->
+  <section class="quick" aria-label="추천 바로가기">
+    <a class="btn btn-primary" href="https://www.youtube.com/shorts/6nGo6rvWGqM" target="_blank" rel="noopener">
+      <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/></svg></span>
+      <span class="btn-txt">
+        <small>하루의 끝, 30초 클래식 피아노</small>
+        <strong>최신 감성힐링 쇼츠 보러 가기</strong>
+      </span>
+      <span class="btn-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn-secondary" href="https://financialfreedomafterschool.blogspot.com/2026/12/12-31-4-irp-900.html" target="_blank" rel="noopener">
+      <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 2.5h7.2L19 7.3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V4a1.5 1.5 0 0 1 1-1.5zm7 1.8V8h3.7L14 4.3zM8.6 11h6.8v1.7H8.6V11zm0 3.3h6.8v1.7H8.6v-1.7zm0 3.3h4.4v1.7H8.6v-1.7z"/></svg></span>
+      <span class="btn-txt">
+        <small>연말 마감 D-6 · 절세</small>
+        <strong>연금저축·IRP 납입 막차 글 보기</strong>
+      </span>
+      <span class="btn-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <!-- 3. 대가성 고지 -->
+  <div class="disclosure" role="note">이 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다.</div>
+
+  <!-- 4. 자주 찾는 살림·생활 추천 (토스 쉐어링크 상시 10선) -->
+  <section class="section" id="recommend" aria-labelledby="products-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="products-title">자주 찾는 살림·생활 추천</h2>
+      <span class="sec-count">토스쇼핑 인기 10</span>
+    </div>
+    <p class="sec-sub">가격·구성·재고는 토스쇼핑 앱에서 확인하실 수 있어요. 카드를 누르면 상품으로 이어집니다.</p>
+
+    <ul class="product-list">
+      <li>
+        <a class="product" href="https://toss.shopping/_m/3cAFCEl4" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/c7e940c8-9cee-4bb1-8a43-a80d7ef43a33.jpg" alt="좋은콩 두부, 부침 찌개 겸용, 300g, 2개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">신선식품</span><span class="rank">식품 4위 · <span class="star">★5.0</span></span></span>
+            <span class="pname">좋은콩 두부, 부침 찌개 겸용, 300g, 2개 (오아시스)</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/fj2DNh8j" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-08-07/be8b0c00-e279-4ee3-9860-66dfd269c3d1.jpeg" alt="블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">생활용품</span><span class="rank">BEST 3위 · <span class="star">★4.4</span></span></span>
+            <span class="pname">블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/zz7b7v6e" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png" alt="던킨 미니 글레이즈드, 15g, 10개, 3팩" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">간식</span><span class="rank">BEST 6위 · <span class="star">★4.8</span></span></span>
+            <span class="pname">던킨 미니 글레이즈드, 15g, 10개, 3팩</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/BvoZHa5D" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-10-10/570bcfb4-2e22-421c-be55-06690eebea69.jpeg" alt="괄사 마사지 3종, 전신+문어+하트, 1세트" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">50대 건강</span><span class="rank">BEST 7위 · <span class="star">★4.6</span></span></span>
+            <span class="pname">괄사 마사지 3종, 전신+문어+하트, 1세트</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/1QSFem6j" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg" alt="동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">음료</span><span class="rank">BEST 9위 · <span class="star">★4.9</span></span></span>
+            <span class="pname">동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/bEbzF7hu" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-03-14/dad40deb-97ed-4688-b231-22eb171a45b5.png" alt="웅진 하늘보리, 500ml, 20개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">음료</span><span class="rank">BEST 12위 · <span class="star">★4.8</span></span></span>
+            <span class="pname">웅진 하늘보리, 500ml, 20개</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/7pZmKdmf" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/product/6515565/8ad9964a-7e69-42b8-b16d-181c9d7f4612.jpg" alt="행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">생활용품</span><span class="rank">BEST 13위 · <span class="star">★4.3</span></span></span>
+            <span class="pname">행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/dWOvWrSw" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-03/19b2b5a6-934b-4dd3-bb00-dde44585514e.jpg" alt="제주 맑은콩 무농약 콩나물, 300g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">신선식품</span><span class="rank">인기 급상승 2위 · <span class="star">★4.9</span></span></span>
+            <span class="pname">제주 맑은콩 무농약 콩나물, 300g, 1개 (오아시스)</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/x0zFw1Xh" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/a6eedb67-d16d-4ed3-a122-990bdaaf0d1d.jpg" alt="창화당 평양식 만두, 390g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">간편식</span><span class="rank">최저가 19위 · <span class="star">★4.9</span></span></span>
+            <span class="pname">창화당 평양식 만두, 390g, 1개 (오아시스)</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="product" href="https://toss.shopping/_m/PpOX0G63" target="_blank" rel="nofollow sponsored noopener">
+          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/22919c06-b796-4657-931b-990d96bd9a17.jpg" alt="유기농 블루베리, 냉동, 500g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+          <span class="pbody">
+            <span class="ptop"><span class="badge">냉동과일</span><span class="rank">최저가 13위 · <span class="star">★5.0</span></span></span>
+            <span class="pname">유기농 블루베리, 냉동, 500g, 1개 (오아시스)</span>
+            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <p class="note">※ 상품 순위·평점은 2026-12-24 토스쇼핑 쉐어링크 콘솔 기준이며, 판매가와 재고는 수시로 달라질 수 있습니다.</p>
+  </section>
+
+  <!-- 5. 최신 50대 은퇴·절세·건강 노트 (블로그 대표 글 5편) -->
+  <section class="section" id="notes" aria-labelledby="notes-title">
+    <div class="sec-head">
+      <h2 class="sec-title" id="notes-title">최신 50대 은퇴·절세·건강 노트</h2>
+      <span class="sec-count">블로그 5편</span>
+    </div>
+    <p class="sec-sub">두 블로그에 매일 올리는 글 가운데 최근 대표 글입니다.</p>
+
+    <div class="posts">
+      <article class="post">
+        <div class="post-meta">
+          <span class="pill-date">2026.12.25</span>
+          <span class="pill-cat">연말 절세</span>
+        </div>
+        <a class="post-link" href="https://financialfreedomafterschool.blogspot.com/2026/12/12-31-4-irp-900.html" target="_blank" rel="noopener">
+          <span class="blog-tag bp">블로그스팟</span>
+          <span class="post-title">12월 31일 오후 4시 전 연금저축·IRP 납입 막차 — 900만 원 배분과 이월공제 계산</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="post-link alt" href="https://talk72383.tistory.com/75" target="_blank" rel="noopener">
+          <span class="blog-tag ts">티스토리</span>
+          <span class="post-title">연금저축·IRP 12월 31일 마감, 놓치기 쉬운 실수 7가지 — 총급여 7,000만 원 직장인 배분 계산</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+
+      <article class="post">
+        <div class="post-meta">
+          <span class="pill-date">2026.12.24</span>
+          <span class="pill-cat">노후·주택연금</span>
+        </div>
+        <a class="post-link" href="https://financialfreedomafterschool.blogspot.com/2026/12/2026-10-2027-3.html" target="_blank" rel="noopener">
+          <span class="blog-tag bp">블로그스팟</span>
+          <span class="post-title">주택연금 2026년 개편 이후 뭐가 달라졌나 — 초기보증료 1.0%·세대이음과 2027년 3월 전 가입 체크</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="post-link alt" href="https://talk72383.tistory.com/74" target="_blank" rel="noopener">
+          <span class="blog-tag ts">티스토리</span>
+          <span class="post-title">2027년 3월 주택연금 지급액 재조정 전 꼭 확인할 4가지 — 실거주 예외·우대형 확대·보증료 비교</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+
+      <article class="post">
+        <div class="post-meta">
+          <span class="pill-date">2026.12.23</span>
+          <span class="pill-cat">2027 제도 변화</span>
+        </div>
+        <a class="post-link" href="https://financialfreedomafterschool.blogspot.com/2026/12/2027-1-500-13866.html" target="_blank" rel="noopener">
+          <span class="blog-tag bp">블로그스팟</span>
+          <span class="post-title">2027년 1월 급여명세서 달라지는 것 — 월급 500만 원 직장인은 한 달 13,866원 더 빠진다</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+
+      <article class="post">
+        <div class="post-meta">
+          <span class="pill-date">2026.12.22</span>
+          <span class="pill-cat">건강·정책</span>
+        </div>
+        <a class="post-link" href="https://financialfreedomafterschool.blogspot.com/2026/12/12-24-7.html" target="_blank" rel="noopener">
+          <span class="blog-tag bp">블로그스팟</span>
+          <span class="post-title">12월 24일 비대면진료 정식 시행 — 고혈압약은 재진, 감기·대상포진은 초진 7일</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+
+      <article class="post">
+        <div class="post-meta">
+          <span class="pill-date">2026.12.21</span>
+          <span class="pill-cat">절세·ISA</span>
+        </div>
+        <a class="post-link" href="https://financialfreedomafterschool.blogspot.com/2026/12/isa-10-300-3000-12-1.html" target="_blank" rel="noopener">
+          <span class="blog-tag bp">블로그스팟</span>
+          <span class="post-title">ISA 만기 연금계좌 전환 세액공제 10%·최대 300만 원 — 3,000만 원을 12월에 넣을지 1월에 넣을지 계산했다</span>
+          <span class="post-go">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. 하단 푸터 -->
+  <footer class="footer">
+    <div class="foot-brand">@salrim.abi</div>
+    <p>상품 가격·구성·재고는 토스쇼핑 앱에서 확인할 수 있어요.<br>링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다.</p>
+    <p>이 페이지의 글은 일반 정보 정리이며 투자·세무 자문이 아닙니다.</p>
+    <p class="foot-date">업데이트 2026-12-25</p>
+  </footer>
+
+</div>
+</body>
+</html>
