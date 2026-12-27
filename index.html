@@ -279,6 +279,32 @@
     margin:10px 2px 0;
     font-size:11.5px;line-height:1.55;color:var(--faint);
   }
+  /* #01 토스·쿠팡 짝 링크 병기 */
+  #no-01 .pair-link{
+    display:flex;align-items:center;gap:10px;
+    margin-top:6px;
+    padding:10px 13px;
+    background:var(--gold-soft);
+    border:1px solid var(--gold-line);
+    border-radius:14px;
+    color:var(--gold-ink);
+    text-decoration:none;
+    box-shadow:0 2px 8px rgba(29,61,49,.04);
+    transition:background .15s ease, transform .15s ease;
+  }
+  #no-01 .pair-link:active{background:#F6EBC4;transform:scale(.99)}
+  #no-01 .pair-tag{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:5px 8px;border-radius:8px;
+    background:var(--gold);color:#FFFFFF;
+    font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  #no-01 .pair-txt{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px}
+  #no-01 .pair-txt small{font-size:11px;font-weight:700;line-height:1.4;color:#8A6A1E}
+  #no-01 .pair-txt strong{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.005em;color:var(--gold-ink)}
+  #no-01 .pair-arrow{flex:0 0 auto;font-size:16px;font-weight:700;line-height:1;color:var(--gold)}
 
   /* ── 5. 블로그 글 ── */
   .posts{display:grid;gap:10px}
@@ -421,8 +447,16 @@
           <span class="pbody">
             <span class="ptop"><span class="num">#01</span><span class="badge">신선식품</span><span class="rank">식품 4위 · <span class="star">★5.0</span></span></span>
             <span class="pname">좋은콩 두부, 부침 찌개 겸용, 300g, 2개 (오아시스)</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="pcta">토스쇼핑 가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://link.coupang.com/a/jMRAxf1zt6" target="_blank" rel="noopener noreferrer" aria-label="쿠팡에서 유사상품 보기 — 풀무원 특등급 국산콩 두부 부침찌개 겸용 300g×2, 확인가 4,480원 (2026-12-26 기준)">
+          <span class="pair-tag">쿠팡</span>
+          <span class="pair-txt">
+            <small>쿠팡 파트너스 · 확인가 4,480원 (12/26 기준)</small>
+            <strong>쿠팡에서 유사상품 보기 (풀무원 300g×2)</strong>
+          </span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-02">
