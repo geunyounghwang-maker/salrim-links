@@ -222,16 +222,16 @@
     color:var(--muted);
   }
 
-  /* ── 4. 상품 목록 ── */
-  .product-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  /* ── 4. 상품 목록 (쿠팡 파트너스 메인 카드 + 토스쇼핑 쉐어링크 보조 짝) ── */
+  .product-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .product{
     display:flex;align-items:center;gap:12px;
     padding:11px;
     background:var(--card);
-    border:1px solid var(--line);
+    border:1.5px solid var(--gold-line);
     border-radius:16px;
     color:inherit;text-decoration:none;
-    box-shadow:0 2px 8px rgba(29,61,49,.04);
+    box-shadow:0 3px 10px rgba(29,61,49,.05);
     transition:background .15s ease, transform .15s ease;
   }
   .product:active{background:#FBF9F4;transform:scale(.99)}
@@ -243,7 +243,7 @@
     border:1px solid #EDE7D8;
   }
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .pbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+  .pbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
   .ptop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .num{
     font-size:12px;font-weight:800;line-height:1.4;
@@ -260,14 +260,25 @@
     padding:2px 7px;border-radius:6px;
     white-space:nowrap;
   }
-  .rank{font-size:11px;color:#8A8577;white-space:nowrap}
-  .rank .star{color:var(--gold);font-weight:700}
+  .cp-tag{
+    font-size:11px;font-weight:800;line-height:1.4;
+    letter-spacing:.01em;
+    color:#FFFFFF;
+    background:var(--gold);
+    padding:2px 8px;border-radius:6px;
+    white-space:nowrap;
+  }
   .pname{
     margin:0;
-    font-size:14.5px;font-weight:700;line-height:1.4;
+    font-size:14.5px;font-weight:800;line-height:1.4;
     letter-spacing:-.005em;
     color:var(--ink);
   }
+  .price{
+    font-size:12px;font-weight:800;line-height:1.45;
+    color:var(--gold-ink);
+  }
+  .price small{font-size:11px;font-weight:600;color:#8A6A1E}
   .pcta{
     margin-top:1px;
     font-size:12.5px;font-weight:700;
@@ -279,32 +290,35 @@
     margin:10px 2px 0;
     font-size:11.5px;line-height:1.55;color:var(--faint);
   }
-  /* #01 토스·쿠팡 짝 링크 병기 */
-  #no-01 .pair-link{
-    display:flex;align-items:center;gap:10px;
-    margin-top:6px;
-    padding:10px 13px;
-    background:var(--gold-soft);
-    border:1px solid var(--gold-line);
-    border-radius:14px;
-    color:var(--gold-ink);
+
+  /* 보조 짝 버튼 — 토스쇼핑 쉐어링크 (컴팩트 한 줄~두 줄) */
+  .pair-link{
+    display:flex;align-items:center;gap:8px;
+    margin-top:5px;
+    padding:8px 12px;
+    background:#F1F5F1;
+    border:1px solid var(--mint-line);
+    border-radius:12px;
+    color:var(--green-soft);
     text-decoration:none;
-    box-shadow:0 2px 8px rgba(29,61,49,.04);
     transition:background .15s ease, transform .15s ease;
   }
-  #no-01 .pair-link:active{background:#F6EBC4;transform:scale(.99)}
-  #no-01 .pair-tag{
+  .pair-link:active{background:var(--mint);transform:scale(.99)}
+  .pair-tag{
     flex:0 0 auto;
     display:inline-flex;align-items:center;justify-content:center;
-    padding:5px 8px;border-radius:8px;
-    background:var(--gold);color:#FFFFFF;
-    font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:.01em;
+    padding:3px 7px;border-radius:6px;
+    background:var(--green-soft);color:#FFFFFF;
+    font-size:10.5px;font-weight:800;line-height:1.25;letter-spacing:.01em;
     white-space:nowrap;
   }
-  #no-01 .pair-txt{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px}
-  #no-01 .pair-txt small{font-size:11px;font-weight:700;line-height:1.4;color:#8A6A1E}
-  #no-01 .pair-txt strong{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.005em;color:var(--gold-ink)}
-  #no-01 .pair-arrow{flex:0 0 auto;font-size:16px;font-weight:700;line-height:1;color:var(--gold)}
+  .pair-text{
+    flex:1;min-width:0;
+    font-size:12.5px;font-weight:700;line-height:1.4;
+    letter-spacing:-.005em;
+    color:var(--green-soft);
+  }
+  .pair-arrow{flex:0 0 auto;font-size:14px;font-weight:700;line-height:1;color:var(--gold)}
 
   /* ── 5. 블로그 글 ── */
   .posts{display:grid;gap:10px}
@@ -432,125 +446,177 @@
     </a>
   </section>
 
-  <!-- 4. 자주 찾는 살림·생활 추천 (토스 쉐어링크 상시 10선 · #01~#10 번호표) -->
+  <!-- 4. 자주 찾는 살림·생활 추천 (쿠팡 파트너스 중심 10선 · 보조 짝 토스쇼핑 쉐어링크 · #01~#10 번호표) -->
   <section class="section" id="recommend" aria-labelledby="products-title">
     <div class="sec-head">
       <h2 class="sec-title" id="products-title">자주 찾는 살림·생활 추천</h2>
-      <span class="sec-count">토스쇼핑 인기 10</span>
+      <span class="sec-count">쿠팡 추천 10</span>
     </div>
-    <p class="sec-sub">가격·구성·재고는 토스쇼핑 앱에서 확인하실 수 있어요. 카드를 누르면 상품으로 이어집니다.</p>
+    <p class="sec-sub">쿠팡 기준 추천 상품이며, 아래 보조 버튼에서 토스쇼핑 유사상품도 비교할 수 있어요. 카드를 누르면 쿠팡 상품으로 이어집니다.</p>
 
     <ul class="product-list">
       <li id="no-01">
-        <a class="product" href="https://toss.shopping/_m/3cAFCEl4" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/c7e940c8-9cee-4bb1-8a43-a80d7ef43a33.jpg" alt="좋은콩 두부, 부침 찌개 겸용, 300g, 2개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRAxf1zt6" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/487842237115958-3f5d3433-a0c4-4738-8cae-a8429b9b6972.jpg" alt="풀무원 특등급 국산콩 두부 부침찌개 겸용, 300g, 2개입" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#01</span><span class="badge">신선식품</span><span class="rank">식품 4위 · <span class="star">★5.0</span></span></span>
-            <span class="pname">좋은콩 두부, 부침 찌개 겸용, 300g, 2개 (오아시스)</span>
-            <span class="pcta">토스쇼핑 가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#01</span><span class="badge">신선식품</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">풀무원 특등급 국산콩 두부 부침찌개 겸용, 300g, 2개입</span>
+            <span class="price">확인가 4,480원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
-        <a class="pair-link" href="https://link.coupang.com/a/jMRAxf1zt6" target="_blank" rel="noopener noreferrer" aria-label="쿠팡에서 유사상품 보기 — 풀무원 특등급 국산콩 두부 부침찌개 겸용 300g×2, 확인가 4,480원 (2026-12-26 기준)">
-          <span class="pair-tag">쿠팡</span>
-          <span class="pair-txt">
-            <small>쿠팡 파트너스 · 확인가 4,480원 (12/26 기준)</small>
-            <strong>쿠팡에서 유사상품 보기 (풀무원 300g×2)</strong>
-          </span>
+        <a class="pair-link" href="https://toss.shopping/_m/3cAFCEl4" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 좋은콩 두부, 부침·찌개 겸용, 300g, 2개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (좋은콩 두부 300g×2)</span>
           <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-02">
-        <a class="product" href="https://toss.shopping/_m/fj2DNh8j" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-08-07/be8b0c00-e279-4ee3-9860-66dfd269c3d1.jpeg" alt="블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRBSHnHau" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2147625288740083-e84f1ec9-b27b-44a7-80f3-505294b79453.jpg" alt="블루나 본 퓨어 저자극 물티슈 캡형, 40g, 100매, 10개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#02</span><span class="badge">생활용품</span><span class="rank">BEST 3위 · <span class="star">★4.4</span></span></span>
-            <span class="pname">블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#02</span><span class="badge">생활용품</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">블루나 본 퓨어 저자극 물티슈 캡형, 40g, 100매, 10개</span>
+            <span class="price">확인가 7,080원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/fj2DNh8j" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 블루나 본 물티슈 퓨어 캡형, 100매, 10팩, 1박스">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (블루나 본 물티슈 100매×10)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-03">
-        <a class="product" href="https://toss.shopping/_m/zz7b7v6e" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png" alt="던킨 미니 글레이즈드, 15g, 10개, 3팩" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRC8NPixM" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/4n3uatyp/3ab94814306f41239493b1b8e037515b.jpg" alt="던킨도너츠 미니글레이즈드 (냉동), 15g, 10개입" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#03</span><span class="badge">간식</span><span class="rank">BEST 6위 · <span class="star">★4.8</span></span></span>
-            <span class="pname">던킨 미니 글레이즈드, 15g, 10개, 3팩</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#03</span><span class="badge">간식</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">던킨도너츠 미니글레이즈드 (냉동), 15g, 10개입</span>
+            <span class="price">확인가 6,980원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/zz7b7v6e" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 던킨 미니 글레이즈드, 15g, 10개, 3팩">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (던킨 미니 글레이즈드 15g×10·3팩)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-04">
-        <a class="product" href="https://toss.shopping/_m/BvoZHa5D" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-10-10/570bcfb4-2e22-421c-be55-06690eebea69.jpeg" alt="괄사 마사지 3종, 전신+문어+하트, 1세트" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRTLevVBc" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/10913942879968-75f1a911-9bab-4aa2-a67d-81e973783d3d.jpg" alt="코멧 EVA 편안한 폼롤러, 와인 (60cm)" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#04</span><span class="badge">50대 건강</span><span class="rank">BEST 7위 · <span class="star">★4.6</span></span></span>
-            <span class="pname">괄사 마사지 3종, 전신+문어+하트, 1세트</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#04</span><span class="badge">50대 건강</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">코멧 EVA 편안한 폼롤러, 와인 (60cm)</span>
+            <span class="price">확인가 13,290원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/BvoZHa5D" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 괄사 마사지 3종, 전신+문어+하트, 1세트">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (괄사 마사지 3종 세트)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-05">
-        <a class="product" href="https://toss.shopping/_m/1QSFem6j" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg" alt="동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRQWSx42e" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/10/13/16/4/158dee6b-ea3d-421f-bfdd-c716887954d9.png" alt="나랑드사이다 제로, 345ml, 24개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#05</span><span class="badge">음료</span><span class="rank">BEST 9위 · <span class="star">★4.9</span></span></span>
-            <span class="pname">동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#05</span><span class="badge">음료</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">나랑드사이다 제로, 345ml, 24개</span>
+            <span class="price">확인가 10,990원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/1QSFem6j" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (나랑드사이다 제로 345ml×24)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-06">
-        <a class="product" href="https://toss.shopping/_m/bEbzF7hu" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-03-14/dad40deb-97ed-4688-b231-22eb171a45b5.png" alt="웅진 하늘보리, 500ml, 20개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRXEJbeGi" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/79479265239800-c820a2df-dc69-46f7-b834-ffe615e4df2c.jpg" alt="하늘보리, 500ml, 20개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#06</span><span class="badge">음료</span><span class="rank">BEST 12위 · <span class="star">★4.8</span></span></span>
-            <span class="pname">웅진 하늘보리, 500ml, 20개</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#06</span><span class="badge">음료</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">하늘보리, 500ml, 20개</span>
+            <span class="price">확인가 14,980원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/bEbzF7hu" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 웅진 하늘보리, 500ml, 20개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (웅진 하늘보리 500ml×20)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-07">
-        <a class="product" href="https://toss.shopping/_m/7pZmKdmf" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/product/6515565/8ad9964a-7e69-42b8-b16d-181c9d7f4612.jpg" alt="행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMRZcbKZYO" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/image_audit/prod/99e16b57-4a84-4e9c-aed4-e36ca538bc64_fixing_v2.png" alt="행운드림 순수 3겹 100% 천연펄프 화장지 휴지 (18m×30롤)" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#07</span><span class="badge">생활용품</span><span class="rank">BEST 13위 · <span class="star">★4.3</span></span></span>
-            <span class="pname">행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#07</span><span class="badge">생활용품</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">행운드림 순수 3겹 100% 천연펄프 화장지 휴지 (18m×30롤)</span>
+            <span class="price">확인가 15,790원(1개)·15,630원(2개) <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/7pZmKdmf" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (행운드림 순수 데코 화장지 30롤)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-08">
-        <a class="product" href="https://toss.shopping/_m/dWOvWrSw" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-03/19b2b5a6-934b-4dd3-bb00-dde44585514e.jpg" alt="제주 맑은콩 무농약 콩나물, 300g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMR0w5EMai" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/223378323469040-d1a9cb22-fed9-42b5-905f-b74fe983ecb8.jpg" alt="곰곰 무농약인증 국산 콩나물, 300g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#08</span><span class="badge">신선식품</span><span class="rank">인기 급상승 2위 · <span class="star">★4.9</span></span></span>
-            <span class="pname">제주 맑은콩 무농약 콩나물, 300g, 1개 (오아시스)</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#08</span><span class="badge">신선식품</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">곰곰 무농약인증 국산 콩나물, 300g, 1개</span>
+            <span class="price">확인가 1,490원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/dWOvWrSw" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 제주 맑은콩 무농약 콩나물, 300g, 1개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (제주 맑은콩 무농약 콩나물 300g)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-09">
-        <a class="product" href="https://toss.shopping/_m/x0zFw1Xh" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/a6eedb67-d16d-4ed3-a122-990bdaaf0d1d.jpg" alt="창화당 평양식 만두, 390g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMR1Wt7D7Q" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/5a0f8d0a-eae6-486b-8e5c-094aa2d4c1366175945516259904565.png" alt="창화당 이북식 손왕만두 (냉동), 560g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#09</span><span class="badge">간편식</span><span class="rank">최저가 19위 · <span class="star">★4.9</span></span></span>
-            <span class="pname">창화당 평양식 만두, 390g, 1개 (오아시스)</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#09</span><span class="badge">간편식</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">창화당 이북식 손왕만두 (냉동), 560g, 1개</span>
+            <span class="price">확인가 7,600원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/x0zFw1Xh" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 창화당 평양식 만두, 390g, 1개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (창화당 평양식 만두 390g)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li id="no-10">
-        <a class="product" href="https://toss.shopping/_m/PpOX0G63" target="_blank" rel="nofollow sponsored noopener">
-          <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/22919c06-b796-4657-931b-990d96bd9a17.jpg" alt="유기농 블루베리, 냉동, 500g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
+        <a class="product" href="https://link.coupang.com/a/jMR29mJDVI" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span class="thumb"><img src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2022/05/11/16/0/e6c14250-70e1-45ba-969a-2b75d9552524.jpg" alt="딜라잇가든 유기가공식품 인증 블루베리 (냉동), 500g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="num">#10</span><span class="badge">냉동과일</span><span class="rank">최저가 13위 · <span class="star">★5.0</span></span></span>
-            <span class="pname">유기농 블루베리, 냉동, 500g, 1개 (오아시스)</span>
-            <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="ptop"><span class="num">#10</span><span class="badge">냉동과일</span><span class="cp-tag">쿠팡</span></span>
+            <span class="pname">딜라잇가든 유기가공식품 인증 블루베리 (냉동), 500g, 1개</span>
+            <span class="price">확인가 10,050원 <small>(12/26 기준)</small></span>
+            <span class="pcta">쿠팡에서 가격·배송일 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
+        </a>
+        <a class="pair-link" href="https://toss.shopping/_m/PpOX0G63" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="토스쇼핑 쉐어링크 — 유사상품 보기: 유기농 블루베리, 냉동, 500g, 1개">
+          <span class="pair-tag">토스</span>
+          <span class="pair-text">토스쇼핑에서 유사상품 보기 (유기농 블루베리 냉동 500g)</span>
+          <span class="pair-arrow" aria-hidden="true">→</span>
         </a>
       </li>
     </ul>
-    <p class="note">※ 상품 순위·평점은 2026-12-24 토스쇼핑 쉐어링크 콘솔 기준이며, 판매가와 재고는 수시로 달라질 수 있습니다.</p>
+    <p class="note">※ 확인가는 2026-12-26 추적 사이트 표시값(쿠폰·와우·카드할인 제외)이며, 판매가·배송일·재고는 수시로 달라질 수 있습니다(#03 던킨은 추적 시점에 따라 6,980원~7,740원으로 표시가 갈렸어요). 토스쇼핑 판매가는 앱에서 확인해 주세요.</p>
   </section>
 
   <!-- 5. 최신 50대 은퇴·절세·건강 노트 (블로그 대표 글 6편) -->
@@ -654,9 +720,9 @@
   <!-- 6. 하단 푸터 -->
   <footer class="footer">
     <div class="foot-brand">@salrim.abi</div>
-    <p>상품 가격·구성·재고는 토스쇼핑 앱에서 확인할 수 있어요.<br>이 페이지의 일부 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>상품 가격·구성·재고는 쿠팡 및 토스쇼핑에서 확인할 수 있어요.<br>이 페이지의 일부 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p>이 페이지의 글은 일반 정보 정리이며 투자·세무 자문이 아닙니다.</p>
-    <p class="foot-date">업데이트 2026-12-27 · 상품 순위·평점 2026-12-24 기준</p>
+    <p class="foot-date">업데이트 2026-12-27 · 상품 확인가 2026-12-26 기준</p>
   </footer>
 
 </div>
