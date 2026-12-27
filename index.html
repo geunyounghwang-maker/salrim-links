@@ -169,9 +169,9 @@
   .btn-txt strong{font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
   .btn-arrow{font-size:18px;font-weight:700;line-height:1;opacity:.9}
 
-  /* ── 3. 대가성 고지 ── */
+  /* ── 2. 대가성 고지 (상단 고정) ── */
   .disclosure{
-    margin:20px 16px 0;
+    margin:12px 16px 0;
     padding:11px 14px;
     background:#eff6ff;
     border-left:4px solid #2563eb;
@@ -179,6 +179,16 @@
     font-size:14px;
     line-height:1.55;
     color:#1e293b;
+  }
+  .tiktok-tip{
+    margin:8px 16px 0;
+    padding:9px 12px;
+    background:var(--gold-soft);
+    border:1px solid var(--gold-line);
+    border-radius:8px;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--gold-ink);
   }
 
   /* ── 섹션 공통 ── */
@@ -235,6 +245,14 @@
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .pbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
   .ptop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .num{
+    font-size:12px;font-weight:800;line-height:1.4;
+    letter-spacing:.02em;
+    color:var(--cream);
+    background:var(--green);
+    padding:2px 7px;border-radius:6px;
+    white-space:nowrap;
+  }
   .badge{
     font-size:11px;font-weight:700;line-height:1.4;
     color:var(--green);
@@ -356,7 +374,11 @@
     </nav>
   </header>
 
-  <!-- 2. 추천 CTA (최상단 강조) -->
+  <!-- 2. 대가성 고지 (상품 목록보다 위 · 페이지 상단 영역에 1회) -->
+  <div class="disclosure" role="note">이 포스팅은 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 발생하면 일정액의 수수료를 제공받습니다.</div>
+  <div class="tiktok-tip" role="note">틱톡 앱에서 링크가 안 열리면 우상단 ⋯ → '브라우저에서 열기'를 눌러 주세요.</div>
+
+  <!-- 2-1. 추천 CTA (최상단 강조) -->
   <section class="quick" aria-label="추천 바로가기">
     <a class="btn btn-primary" href="https://www.youtube.com/shorts/hQf1SlBHRVM" target="_blank" rel="noopener">
       <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/></svg></span>
@@ -384,10 +406,7 @@
     </a>
   </section>
 
-  <!-- 3. 대가성 고지 -->
-  <div class="disclosure" role="note">이 페이지의 일부 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-
-  <!-- 4. 자주 찾는 살림·생활 추천 (토스 쉐어링크 상시 10선) -->
+  <!-- 4. 자주 찾는 살림·생활 추천 (토스 쉐어링크 상시 10선 · #01~#10 번호표) -->
   <section class="section" id="recommend" aria-labelledby="products-title">
     <div class="sec-head">
       <h2 class="sec-title" id="products-title">자주 찾는 살림·생활 추천</h2>
@@ -396,101 +415,101 @@
     <p class="sec-sub">가격·구성·재고는 토스쇼핑 앱에서 확인하실 수 있어요. 카드를 누르면 상품으로 이어집니다.</p>
 
     <ul class="product-list">
-      <li>
+      <li id="no-01">
         <a class="product" href="https://toss.shopping/_m/3cAFCEl4" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/c7e940c8-9cee-4bb1-8a43-a80d7ef43a33.jpg" alt="좋은콩 두부, 부침 찌개 겸용, 300g, 2개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">신선식품</span><span class="rank">식품 4위 · <span class="star">★5.0</span></span></span>
+            <span class="ptop"><span class="num">#01</span><span class="badge">신선식품</span><span class="rank">식품 4위 · <span class="star">★5.0</span></span></span>
             <span class="pname">좋은콩 두부, 부침 찌개 겸용, 300g, 2개 (오아시스)</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-02">
         <a class="product" href="https://toss.shopping/_m/fj2DNh8j" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-08-07/be8b0c00-e279-4ee3-9860-66dfd269c3d1.jpeg" alt="블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">생활용품</span><span class="rank">BEST 3위 · <span class="star">★4.4</span></span></span>
+            <span class="ptop"><span class="num">#02</span><span class="badge">생활용품</span><span class="rank">BEST 3위 · <span class="star">★4.4</span></span></span>
             <span class="pname">블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-03">
         <a class="product" href="https://toss.shopping/_m/zz7b7v6e" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png" alt="던킨 미니 글레이즈드, 15g, 10개, 3팩" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">간식</span><span class="rank">BEST 6위 · <span class="star">★4.8</span></span></span>
+            <span class="ptop"><span class="num">#03</span><span class="badge">간식</span><span class="rank">BEST 6위 · <span class="star">★4.8</span></span></span>
             <span class="pname">던킨 미니 글레이즈드, 15g, 10개, 3팩</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-04">
         <a class="product" href="https://toss.shopping/_m/BvoZHa5D" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-10-10/570bcfb4-2e22-421c-be55-06690eebea69.jpeg" alt="괄사 마사지 3종, 전신+문어+하트, 1세트" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">50대 건강</span><span class="rank">BEST 7위 · <span class="star">★4.6</span></span></span>
+            <span class="ptop"><span class="num">#04</span><span class="badge">50대 건강</span><span class="rank">BEST 7위 · <span class="star">★4.6</span></span></span>
             <span class="pname">괄사 마사지 3종, 전신+문어+하트, 1세트</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-05">
         <a class="product" href="https://toss.shopping/_m/1QSFem6j" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg" alt="동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">음료</span><span class="rank">BEST 9위 · <span class="star">★4.9</span></span></span>
+            <span class="ptop"><span class="num">#05</span><span class="badge">음료</span><span class="rank">BEST 9위 · <span class="star">★4.9</span></span></span>
             <span class="pname">동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-06">
         <a class="product" href="https://toss.shopping/_m/bEbzF7hu" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2025-03-14/dad40deb-97ed-4688-b231-22eb171a45b5.png" alt="웅진 하늘보리, 500ml, 20개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">음료</span><span class="rank">BEST 12위 · <span class="star">★4.8</span></span></span>
+            <span class="ptop"><span class="num">#06</span><span class="badge">음료</span><span class="rank">BEST 12위 · <span class="star">★4.8</span></span></span>
             <span class="pname">웅진 하늘보리, 500ml, 20개</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-07">
         <a class="product" href="https://toss.shopping/_m/7pZmKdmf" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/product/6515565/8ad9964a-7e69-42b8-b16d-181c9d7f4612.jpg" alt="행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">생활용품</span><span class="rank">BEST 13위 · <span class="star">★4.3</span></span></span>
+            <span class="ptop"><span class="num">#07</span><span class="badge">생활용품</span><span class="rank">BEST 13위 · <span class="star">★4.3</span></span></span>
             <span class="pname">행운드림 순수 데코 화장지, 3겹, 18m, 30롤, 1개</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-08">
         <a class="product" href="https://toss.shopping/_m/dWOvWrSw" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-03/19b2b5a6-934b-4dd3-bb00-dde44585514e.jpg" alt="제주 맑은콩 무농약 콩나물, 300g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">신선식품</span><span class="rank">인기 급상승 2위 · <span class="star">★4.9</span></span></span>
+            <span class="ptop"><span class="num">#08</span><span class="badge">신선식품</span><span class="rank">인기 급상승 2위 · <span class="star">★4.9</span></span></span>
             <span class="pname">제주 맑은콩 무농약 콩나물, 300g, 1개 (오아시스)</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-09">
         <a class="product" href="https://toss.shopping/_m/x0zFw1Xh" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/a6eedb67-d16d-4ed3-a122-990bdaaf0d1d.jpg" alt="창화당 평양식 만두, 390g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">간편식</span><span class="rank">최저가 19위 · <span class="star">★4.9</span></span></span>
+            <span class="ptop"><span class="num">#09</span><span class="badge">간편식</span><span class="rank">최저가 19위 · <span class="star">★4.9</span></span></span>
             <span class="pname">창화당 평양식 만두, 390g, 1개 (오아시스)</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
-      <li>
+      <li id="no-10">
         <a class="product" href="https://toss.shopping/_m/PpOX0G63" target="_blank" rel="nofollow sponsored noopener">
           <span class="thumb"><img src="https://shopping.toss.im/live/temp/2026-09-09/22919c06-b796-4657-931b-990d96bd9a17.jpg" alt="유기농 블루베리, 냉동, 500g, 1개" width="86" height="86" loading="lazy" decoding="async"></span>
           <span class="pbody">
-            <span class="ptop"><span class="badge">냉동과일</span><span class="rank">최저가 13위 · <span class="star">★5.0</span></span></span>
+            <span class="ptop"><span class="num">#10</span><span class="badge">냉동과일</span><span class="rank">최저가 13위 · <span class="star">★5.0</span></span></span>
             <span class="pname">유기농 블루베리, 냉동, 500g, 1개 (오아시스)</span>
             <span class="pcta">가격·구성 보기 <span class="arrow" aria-hidden="true">→</span></span>
           </span>
@@ -603,7 +622,7 @@
     <div class="foot-brand">@salrim.abi</div>
     <p>상품 가격·구성·재고는 토스쇼핑 앱에서 확인할 수 있어요.<br>이 페이지의 일부 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p>이 페이지의 글은 일반 정보 정리이며 투자·세무 자문이 아닙니다.</p>
-    <p class="foot-date">업데이트 2026-12-26 · 상품 순위·평점 2026-12-24 기준</p>
+    <p class="foot-date">업데이트 2026-12-27 · 상품 순위·평점 2026-12-24 기준</p>
   </footer>
 
 </div>
