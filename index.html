@@ -55,7 +55,7 @@
     position:relative;
     background:var(--green);
     color:var(--cream);
-    padding:28px 20px 22px;
+    padding:14px 20px 16px;
     border-radius:0 0 26px 26px;
     text-align:center;
     overflow:hidden;
@@ -74,16 +74,6 @@
     position:absolute;left:0;right:0;bottom:0;height:4px;
     background:linear-gradient(90deg,var(--gold),#E7C766 50%,var(--gold));
   }
-  .avatar{
-    width:78px;height:78px;margin:0 auto 12px;
-    border-radius:50%;
-    background:var(--cream);
-    color:var(--green);
-    border:3px solid var(--gold);
-    display:flex;align-items:center;justify-content:center;
-    font-size:30px;font-weight:800;letter-spacing:-.02em;
-    box-shadow:0 6px 18px rgba(0,0,0,.22);
-  }
   .name{
     margin:0;
     font-size:22px;
@@ -99,7 +89,7 @@
     letter-spacing:.01em;
   }
   .tagline{
-    margin:10px auto 0;
+    margin:8px auto 0;
     max-width:300px;
     font-size:13.5px;
     line-height:1.55;
@@ -108,24 +98,24 @@
   .channels{
     display:flex;
     justify-content:center;
-    gap:14px;
-    margin-top:18px;
+    gap:12px;
+    margin-top:12px;
   }
   .ch{
-    display:flex;flex-direction:column;align-items:center;gap:6px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
     width:62px;
     color:#EDF3EE;
-    font-size:12px;font-weight:600;
+    font-size:11.5px;font-weight:600;
     text-decoration:none;
   }
   .ch-ico{
-    width:44px;height:44px;border-radius:50%;
+    width:38px;height:38px;border-radius:50%;
     background:rgba(255,255,255,.11);
     border:1px solid rgba(255,255,255,.24);
     display:flex;align-items:center;justify-content:center;
     transition:background .15s ease, transform .15s ease;
   }
-  .ch-ico svg{width:20px;height:20px;fill:var(--cream);display:block}
+  .ch-ico svg{width:18px;height:18px;fill:var(--cream);display:block}
   .ch:active .ch-ico{background:rgba(255,255,255,.22);transform:scale(.95)}
 
   /* ── 2. 추천 CTA ── */
@@ -392,7 +382,6 @@
 
   <!-- 1. 프로필 헤더 -->
   <header class="hero">
-    <div class="avatar" aria-hidden="true">살</div>
     <h1 class="name">살림 · 경제독립</h1>
     <p class="handle">@salrim.abi</p>
     <p class="tagline">50대 은퇴·절세 노트 · 하루의 끝 클래식 피아노</p>
