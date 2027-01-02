@@ -98,16 +98,17 @@
   .channels{
     display:flex;
     justify-content:center;
-    gap:12px;
+    gap:8px;
     margin-top:12px;
   }
   .ch{
     display:flex;flex-direction:column;align-items:center;gap:4px;
-    width:62px;
+    flex:1 1 0;min-width:0;max-width:62px;
     color:#EDF3EE;
     font-size:11.5px;font-weight:600;
     text-decoration:none;
   }
+  .ch > span:last-child{white-space:nowrap}
   .ch-ico{
     width:38px;height:38px;border-radius:50%;
     background:rgba(255,255,255,.11);
@@ -116,6 +117,7 @@
     transition:background .15s ease, transform .15s ease;
   }
   .ch-ico svg{width:18px;height:18px;fill:var(--cream);display:block}
+  .ch-ico svg.fb{width:auto;height:20px}
   .ch:active .ch-ico{background:rgba(255,255,255,.22);transform:scale(.95)}
 
   /* ── 2. 추천 CTA ── */
@@ -444,6 +446,10 @@
       <a class="ch" href="https://www.youtube.com/@geunyounghwang" target="_blank" rel="noopener" aria-label="유튜브 @geunyounghwang">
         <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
         <span>유튜브</span>
+      </a>
+      <a class="ch" href="https://www.facebook.com/share/1VWwKXXrR5/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="페이스북">
+        <span class="ch-ico" aria-hidden="true"><svg class="fb" viewBox="0 0 320 512" focusable="false"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></span>
+        <span>페이스북</span>
       </a>
     </nav>
   </header>
